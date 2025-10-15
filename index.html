@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shimron Wekesa CyberSecurity Analyst| </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E293B',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://img.freepik.com/free-vector/secure-technology-abstract-background_23-2148331625.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .profile-img {
+            filter: grayscale(0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            filter: grayscale(0);
+            transform: scale(1.02);
+        }
+
+        .lab-challenge-card {
+            transition: all 0.3s ease;
+        }
+        
+        .lab-challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Navigation Bar -->
+    <header class="fixed w-full z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">Shimron Wekesa</a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#lab-challenges" class="nav-link">Lab Challenges</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <!-- Dark Mode Toggle & Mobile Menu Button -->
+            <div class="flex items-center space-x-4">
+                <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                </button>
+                
+                <button id="mobileMenuButton" class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 shadow-lg py-4">
+            <div class="container mx-auto px-6 flex flex-col space-y-4">
+                <a href="#home" class="py-2 border-b border-gray-100 dark:border-gray-700">Home</a>
+                <a href="#about" class="py-2 border-b border-gray-100 dark:border-gray-700">About</a>
+                <a href="#skills" class="py-2 border-b border-gray-100 dark:border-gray-700">Skills</a>
+                <a href="#projects" class="py-2 border-b border-gray-100 dark:border-gray-700">Projects</a>
+                <a href="#lab-challenges" class="py-2 border-b border-gray-100 dark:border-gray-700">Lab Challenges</a>
+                <a href="#contact" class="py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+ <!-- Hero Section with Custom Background -->
+<section id="home" class="min-h-screen flex items-center pt-16 hero-bg text-white">
+    <div class="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-10 md:mb-0 animate-slide-up">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Shimron Wekesa</h1>
+            <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-blue-100">Security Analyst | penetration tester</h2>
+            <p class="text-xl mb-8 max-w-lg">Cybersecurity analyst and ethical hacker dedicated to securing digital systems through proactive threat detection, vulnerability assessment, and continuous learning</p>
+            <div class="flex space-x-4">
+              <a href="#projects" class="bg-white/90 text-primary px-6 py-3 rounded-lg font-semibold hover:bg-white transition-colors shadow-lg backdrop-blur-sm">View My Work</a>
+                <a href="#contact" class="border-2 border-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors">Contact Me</a>
+            </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center animate-fade-in">
+            <!-- Your Profile Picture -->
+            <img src="profile.jpg" alt="My Profile Photo"
+                 alt="Joseph Thuo - Full Stack Developer" 
+                 class="profile-img w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-white shadow-2xl">
+        </div>
+    </div>
+</section>
+
+<style>
+    /* BACKGROUND IMAGE - CHANGE THIS PATH */
+    .hero-bg {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://img.freepik.com/free-vector/secure-technology-abstract-background_23-2148331625.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-bg {
+            background-attachment: scroll;
+        }
+    }
+    
+    .profile-img {
+        filter: grayscale(0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .profile-img:hover {
+        filter: grayscale(0);
+        transform: scale(1.02);
+    }
+</style>
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 text-primary">Where Vigilance Meets Innovation</h2>
+        <div class="max-w-3xl mx-auto text-lg">
+            <p class="mb-6">
+I am a cybersecurity analyst focused on proactive threat detection and vulnerability management. My passion is building resilient defenses against evolving digital threats.            </p>
+            <p class="mb-6">
+               My expertise includes SIEM analysis, penetration testing, and incident response. I leverage tools like Splunk to monitor and secure critical infrastructure.
+            </p>
+            <p>
+                My expertise includes SIEM analysis, penetration testing, and incident response. I leverage tools like Splunk to monitor and secure critical infrastructure.
+            </p>
+        </div>
+    </div>
+</section>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">Skills & Technologies</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill Cards -->
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-js-square text-4xl text-yellow-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">JavaScript</h3>
+                    <p class="text-gray-600 dark:text-gray-400">ES6+, Modern JS Patterns</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-react text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">React</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Hooks, Context, Redux</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-node-js text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Node.js</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Express, REST APIs</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-python text-4xl text-blue-700 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Python</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Django, Flask</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fas fa-database text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">MongoDB</h3>
+                    <p class="text-gray-600 dark:text-gray-400">NoSQL, Mongoose</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-html5 text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">HTML/CSS</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Semantic HTML, CSS3</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fab fa-git-alt text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Git</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Version Control, CI/CD</p>
+                </div>
+                
+                <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                    <i class="fas fa-cloud text-4xl text-blue-400 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">AWS</h3>
+                    <p class="text-gray-600 dark:text-gray-400">EC2, S3, Lambda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 text-primary">My Projects</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Project 1: Customer Segmentation -->
+            <div class="project-card bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                    <i class="fas fa-users text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Customer Segmentation Model</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Unsupervised learning model that clusters customers based on purchasing behavior for targeted marketing strategies.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm">Python</span>
+                        <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">Clustering</span>
+                        <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">K-Means</span>
+                        <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm">Data Visualization</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/JinxWycman/customer-segmentation" target="_blank" class="text-primary hover:underline font-semibold flex items-center">
+                            <i class="fab fa-github mr-2"></i> Code
+                        </a>
+                        <a href="https://github.com/JinxWycman/customer-segmentation/blob/main/README.md" target="_blank" class="text-gray-600 dark:text-gray-400 hover:underline font-semibold flex items-center">
+                            <i class="fas fa-book mr-2"></i> Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2: Forest Fire Prediction -->
+            <div class="project-card bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center">
+                    <i class="fas fa-fire text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Forest Fire Prediction</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Predictive model analyzing environmental data to forecast forest fire risks.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-3 py-1 rounded-full text-sm">Python</span>
+                        <span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 px-3 py-1 rounded-full text-sm">Scikit-learn</span>
+                        <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">Pandas</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/JinxWycman/Forest-Fire-Prediction-Model" target="_blank" class="text-primary hover:underline font-semibold flex items-center">
+                            <i class="fab fa-github mr-2"></i> Code
+                        </a>
+                        <a href="https://github.com/JinxWycman/Forest-Fire-Prediction-Model/blob/main/README.md" target="_blank" class="text-gray-600 dark:text-gray-400 hover:underline font-semibold flex items-center">
+                            <i class="fas fa-book mr-2"></i> Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Book Recommender -->
+            <div class="project-card bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center">
+                    <i class="fas fa-book-open text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Book Recommender Web App</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        ML web app that suggests books based on user preferences using collaborative filtering.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">Python</span>
+                        <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">Flask</span>
+                        <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm">ML</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/JinxWycman/Book-_recommender" target="_blank" class="text-primary hover:underline font-semibold flex items-center">
+                            <i class="fab fa-github mr-2"></i> Code
+                        </a>
+                        <a href="https://github.com/JinxWycman/Book-_recommender/blob/main/README.md" target="_blank" class="text-gray-600 dark:text-gray-400 hover:underline font-semibold flex items-center">
+                            <i class="fas fa-book mr-2"></i> Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lab Challenges Section -->
+<section id="lab-challenges" class="py-20 bg-gray-50 dark:bg-gray-900">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 text-primary">Lab Challenges</h2>
+        
+        <!-- Hack The Box Challenges -->
+        <div class="mb-16">
+            <h3 class="text-2xl font-bold mb-8 text-center text-secondary dark:text-white flex items-center justify-center">
+                <i class="fas fa-cube text-primary mr-3"></i>
+                Hack The Box Modules
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- HTB Module 1: Android Forensics -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-green-500 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">Android Forensics</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-semibold">Intermediate</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [10/10/24]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Mobile device forensic analysis, data extraction, and evidence recovery from Android devices using industry-standard tools.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">ADB</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">FTK Imager</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Autopsy</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">SQLite Browser</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>Android file system structure analysis</li>
+                                <li>Application data extraction techniques</li>
+                                <li>Forensic imaging of mobile devices</li>
+                                <li>Recovery of deleted data from SQLite databases</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTB Module 2: AI Evasion Foundations -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">AI Evasion Foundations</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 px-3 py-1 rounded-full text-sm font-semibold">Advanced</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [15/11/24]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Techniques for bypassing AI-powered security systems, adversarial machine learning, and evasion of ML-based detection mechanisms.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Python</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">TensorFlow</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">PyTorch</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Adversarial ML Libraries</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>Adversarial example generation</li>
+                                <li>Model inversion attacks</li>
+                                <li>Feature manipulation techniques</li>
+                                <li>Defensive AI security measures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTB Module 3: Attacking WPA3 WiFi Networks -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center">
+                        <i class="fas fa-wifi text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">Attacking WPA3 WiFi Networks</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-semibold">Intermediate</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [20/09/24]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Wireless network penetration testing focusing on WPA3 security protocols, vulnerability assessment, and practical exploitation techniques.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Aircrack-ng</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Wireshark</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Hashcat</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Bettercap</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>WPA3 handshake analysis</li>
+                                <li>Dragonblood vulnerability exploitation</li>
+                                <li>Wireless client attacks</li>
+                                <li>Enterprise WPA3 security assessment</li>
+                            </ul>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TryHackMe Challenges -->
+        <div>
+            <h3 class="text-2xl font-bold mb-8 text-center text-secondary dark:text-white flex items-center justify-center">
+                <i class="fas fa-terminal text-primary mr-3"></i>
+                TryHackMe Modules
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- THM Module 1: Network Discovery & Detection -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <i class="fas fa-search-network text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">Network Discovery & Detection</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm font-semibold">Intermediate</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [12/12/24]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Advanced network reconnaissance techniques, threat detection methodologies, and network security monitoring implementation.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Nmap</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Wireshark</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Zeek</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Suricata</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>Advanced port scanning techniques</li>
+                                <li>Network traffic analysis and anomaly detection</li>
+                                <li>IDS/IPS rule creation and tuning</li>
+                                <li>Threat intelligence integration</li>
+                            </ul>
+                        </div>
+                      
+                    </div>
+                </div>
+
+                <!-- THM Module 2: XDR Operation Global Dagger 2 -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-teal-500 to-green-600 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">XDR Operation: Global Dagger 2</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 px-3 py-1 rounded-full text-sm font-semibold">Advanced</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [10/10/24]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Extended Detection and Response operations, threat hunting, and incident response in a simulated enterprise environment.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">SIEM</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">EDR Tools</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Threat Intelligence</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Forensic Tools</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>XDR platform operation and management</li>
+                                <li>Cross-layer threat correlation</li>
+                                <li>Incident response automation</li>
+                                <li>Threat hunting methodologies</li>
+                            </ul>
+                        </div>
+                       
+                    </div>
+                </div>
+
+                <!-- THM Module 3: Azure - Eyes Wide Shut -->
+                <div class="lab-challenge-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-cloud text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">Azure: Eyes Wide Shut</h4>
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-semibold">Intermediate</span>
+                            <span class="ml-3 text-gray-600 dark:text-gray-400"><i class="far fa-calendar mr-1"></i> Completed: [Date]</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Cloud security assessment focusing on Microsoft Azure environments, misconfiguration identification, and cloud infrastructure hardening.
+                        </p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Tools Used:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Azure CLI</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">PowerShell</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">MicroBurst</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-sm">Stormspotter</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="font-semibold mb-2">Key Lessons:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm space-y-1">
+                                <li>Azure security posture assessment</li>
+                                <li>Identity and Access Management (IAM) auditing</li>
+                                <li>Storage account security configuration</li>
+                                <li>Network security group (NSG) rule analysis</li>
+                            </ul>
+                        </div>
+                     
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 text-primary">Get In Touch</h2>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div>
+                <h3 class="text-xl font-semibold mb-6">Send me a message</h3>
+                <form action="https://formspree.io/f/xgvnperk" method="POST">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">Your Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">Your Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors shadow-md">Send Message</button>
+                    </div>
+                </form>
+            </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-primary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-600 dark:text-gray-400">wekesashim@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold">Location</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Meru, Kenya</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-primary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+254 794 381 148</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <h4 class="font-semibold mb-4">Follow me on social media</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/shym06" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-blue-400 hover:text-white transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.instagram.com/shim/" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+			      <a href="https://www.linkedin.com/in/shimron-wekesa/" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2025 Shimron Wekesa. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="https://github.com/shym06" class="hover:text-primary transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/shimron-wekesa/" class="hover:text-primary transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-primary transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = darkModeToggle.querySelector('i');
+        
+        // Check for saved theme preference or respect OS preference
+        if (localStorage.getItem('color-theme') === 'dark' || 
+            (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            // Toggle dark mode
+            document.documentElement.classList.toggle('dark');
+            
+            // Update icon
+            if (document.documentElement.classList.contains('dark')) {
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+                localStorage.setItem('color-theme', 'dark');
+            } else {
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+                localStorage.setItem('color-theme', 'light');
+            }
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Log to console (as requested)
+            console.log('Form submitted:', { name, email, message });
+            
+            // Show success message
+            alert('Thank you for your message! I will get back to you soon.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = document.querySelectorAll('#mobileMenu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Add scroll animation to elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.skill-card, .project-card, .lab-challenge-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
